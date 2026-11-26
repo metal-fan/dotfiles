@@ -6,6 +6,7 @@ export CFG="$HOME/.cfg"
 export ZSH="$CONFIG/zsh/oh-my-zsh"
 export PROMPT='%F{red}[%n.%m]%f %F{magenta}%~%f %F{green}#%f '
 export DISPLAY='localhost:0.0'
+export PATH=$PATH:/snap/bin
 
 export EDITOR=/usr/bin/nvim
 export HISTCONTROL=ignoredups           # ignore les doublons dans l'historique
