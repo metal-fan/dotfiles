@@ -53,9 +53,6 @@ export GNUPGHOME=$CONFIG/gpg
 export AWS_CONFIG_FILE=$CONFIG/aws/config
 export AWS_SHARED_CREDENTIALS_FILE=$CONFIG/aws/credentials
 
-# Vcenter REST topology
-export vrest_session="rest/com/vmware/cis/session"
-export vrest_list="rest/vcenter/vm"
 
 # Nixos flakes and co
 export NH_FLAKE=$HOME/code/nixos
