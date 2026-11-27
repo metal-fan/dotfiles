@@ -1,15 +1,24 @@
 # -*- shell-script -*-
+#
+for i in ${XDG_CONFIG_HOME}/zsh/fn/*.zsh; do
+  source ${i}
+done
 
 # Test if a command exists
 require() {
 	while (( $# > 0 )); do
-		if ! command -v $1 1>/dev/null 2>&1; then
+		if ! cmd_exist $1; then
 			return 1
 		fi
 		shift
 	done
 	return 0
 }
+
+cmd_exist() {
+  (( $# == 1 )) && command -v $1 1>/dev/null 2>&1
+}
+alias exist='cmd_exist'
 
 # Start Hyprland
 start_hypr() {
@@ -73,14 +82,6 @@ flac2mp3() {
     find . -name "*.flac" -exec ffmpeg -i {} -ab 320k {}.mp3 \;
 }
 
-# Functions dedicated to armona vcenter
-#
-vlsa() {
-  for vm in $(vcurl https://vcenter.armona.fr/$vrest_list | jq -crf $CONFIG/zsh/jq/vcenter-list-vms.raw.jq |xargs); do
-    vcurl https://vcenter.armona.fr/$vrest_list/$vm | jq -crf $CONFIG/zsh/jq/vcenter-vm-info.jq
-  done | gum table -p -w 20 --height 20 -c "Nom,Etat  ,Mem en Go,CPU,Invité         ,Réseau           ,Disque en Go" 
-  #done
-}
 
 ### Facilities using fzf filtering command
 #

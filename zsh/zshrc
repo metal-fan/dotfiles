@@ -1,11 +1,11 @@
 # -*- shell-script -*-
 
-# L'ordre d'appel est important
-#
-for script in environment aliases functions prompt; do
-    [ -f $HOME/.config/zsh/$script ] && source $HOME/.config/zsh/$script
-    [ -f $HOME/.config/zsh/$script.$OS ] && source $HOME/.config/zsh/$script.$OS
+for script in ${HOME}/.config/zsh/{env,fn,alias}/*.zsh(N); do
+    source "${script}"
 done
+
+
+# charge le module zmv qui accélère mv
 autoload zmv
 
 # oh-my-zsh
