@@ -1,6 +1,7 @@
 # -*- shell-script -*-
 
 for script in ${HOME}/.config/zsh/{env,fn,alias}/*.zsh(N); do
+    # echo "${script}"
     source "${script}"
 done
 

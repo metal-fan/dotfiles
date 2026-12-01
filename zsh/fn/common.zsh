@@ -1,8 +1,5 @@
 # -*- shell-script -*-
 #
-for i in ${XDG_CONFIG_HOME}/zsh/fn/*.zsh; do
-  source ${i}
-done
 
 # Test if a command exists
 require() {
